@@ -1,22 +1,49 @@
 'use client';
 import {
   ChartContainer,
-  ChartTooltip,
   ChartTooltipContent,
   ChartLegend,
   ChartLegendContent,
+  type ChartConfig,
 } from '@/components/ui/chart';
 import { mockExpenses } from '@/lib/data';
 import { categories as allCategories } from '@/lib/types';
 import { Bar, BarChart, Line, LineChart, Pie, PieChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
-const COLORS = [
-  'hsl(var(--chart-1))',
-  'hsl(var(--chart-2))',
-  'hsl(var(--chart-3))',
-  'hsl(var(--chart-4))',
-  'hsl(var(--chart-5))',
-];
+const chartConfig = {
+  value: {
+    label: 'Value',
+  },
+  Food: {
+    label: 'Food',
+    color: 'hsl(var(--chart-1))',
+  },
+  Transport: {
+    label: 'Transport',
+    color: 'hsl(var(--chart-2))',
+  },
+  Shopping: {
+    label: 'Shopping',
+    color: 'hsl(var(--chart-3))',
+  },
+  Entertainment: {
+    label: 'Entertainment',
+    color: 'hsl(var(--chart-4))',
+  },
+  Utilities: {
+    label: 'Utilities',
+    color: 'hsl(var(--chart-5))',
+  },
+  Health: {
+    label: 'Health',
+    color: 'hsl(var(--chart-1))',
+  },
+  Other: {
+    label: 'Other',
+    color: 'hsl(var(--chart-2))',
+  },
+} satisfies ChartConfig;
+
 
 export function CategoryPieChart() {
     const data = allCategories.map((category) => ({
@@ -24,32 +51,32 @@ export function CategoryPieChart() {
       value: mockExpenses
         .filter((expense) => expense.category === category)
         .reduce((sum, expense) => sum + expense.amount, 0),
+      fill: `var(--color-${category})`,
     })).filter(item => item.value > 0);
 
   return (
     <div className="h-[400px]">
-        <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-            <Tooltip
-                cursor={{ fill: 'hsl(var(--secondary))' }}
-                content={<ChartTooltipContent nameKey="name" formatter={(value) => `₹${Number(value).toLocaleString('en-IN')}`} />}
-            />
-            <Pie
-                data={data}
-                cx="50%"
-                cy="50%"
-                labelLine={false}
-                outerRadius={150}
-                fill="#8884d8"
-                dataKey="value"
-            >
-                {data.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                ))}
-            </Pie>
-            <ChartLegend content={<ChartLegendContent />} />
-            </PieChart>
-        </ResponsiveContainer>
+        <ChartContainer config={chartConfig} className='w-full h-full'>
+            <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                <Tooltip
+                    cursor={{ fill: 'hsl(var(--secondary))' }}
+                    content={<ChartTooltipContent nameKey="name" formatter={(value) => `₹${Number(value).toLocaleString('en-IN')}`} />}
+                />
+                <Pie
+                    data={data}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    outerRadius={150}
+                    dataKey="value"
+                    nameKey="name"
+                >
+                </Pie>
+                <ChartLegend content={<ChartLegendContent />} />
+                </PieChart>
+            </ResponsiveContainer>
+        </ChartContainer>
     </div>
   );
 }
