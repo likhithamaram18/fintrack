@@ -19,8 +19,8 @@ export function BudgetCard({ budget, spent }: BudgetCardProps) {
   const remaining = budget.amount - spent;
 
   const getProgressColor = () => {
-    if (progress > 90) return 'bg-red-500';
-    if (progress > 75) return 'bg-yellow-500';
+    if (progress > 90) return 'bg-destructive';
+    if (progress > 75) return 'bg-yellow-500'; // Kept yellow as it's not in theme colors
     return 'bg-primary';
   };
 
