@@ -1,0 +1,45 @@
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  CardFooter
+} from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import type { Budget } from '@/lib/types';
+
+interface BudgetCardProps {
+  budget: Budget;
+  spent: number;
+}
+
+export function BudgetCard({ budget, spent }: BudgetCardProps) {
+  const progress = (spent / budget.amount) * 100;
+  const remaining = budget.amount - spent;
+
+  const getProgressColor = () => {
+    if (progress > 90) return 'bg-red-500';
+    if (progress > 75) return 'bg-yellow-500';
+    return 'bg-primary';
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{budget.category}</CardTitle>
+        <CardDescription>
+          <span className="font-semibold text-foreground">${spent.toFixed(2)}</span> spent of ${budget.amount.toFixed(2)}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Progress value={progress} indicatorClassName={getProgressColor()} />
+      </CardContent>
+      <CardFooter className='text-sm text-muted-foreground'>
+        {remaining >= 0
+          ? `$${remaining.toFixed(2)} remaining`
+          : `$${Math.abs(remaining).toFixed(2)} over budget`}
+      </CardFooter>
+    </Card>
+  );
+}
