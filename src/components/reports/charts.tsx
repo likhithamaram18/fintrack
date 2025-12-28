@@ -14,6 +14,10 @@ const chartConfig = {
   value: {
     label: 'Value',
   },
+  total: {
+    label: 'Total',
+    color: "hsl(var(--primary))",
+  },
   Food: {
     label: 'Food',
     color: 'hsl(var(--chart-1))',
@@ -122,6 +126,7 @@ export function MonthlyBarChart() {
 
     return (
         <div className="h-[400px]">
+          <ChartContainer config={chartConfig} className="min-h-[400px] w-full">
             <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data}>
                 <XAxis
@@ -149,6 +154,7 @@ export function MonthlyBarChart() {
                 />
             </BarChart>
             </ResponsiveContainer>
+        </ChartContainer>
         </div>
     );
 }
