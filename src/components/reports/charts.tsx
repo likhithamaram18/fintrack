@@ -6,7 +6,8 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from '@/components/ui/chart';
-import { mockExpenses, categories as allCategories } from '@/lib/data';
+import { mockExpenses } from '@/lib/data';
+import { categories as allCategories } from '@/lib/types';
 import { Bar, BarChart, Line, LineChart, Pie, PieChart, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 const COLORS = [
