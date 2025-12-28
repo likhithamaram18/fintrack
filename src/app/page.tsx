@@ -1,3 +1,4 @@
+
 import { mockExpenses, mockBudgets } from '@/lib/data';
 import { Header } from '@/components/header';
 import { SummaryCard } from '@/components/dashboard/summary-card';
@@ -18,28 +19,28 @@ export default function DashboardPage() {
         <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
           <SummaryCard
             title="Total Spent (Month)"
-            value={`$${totalExpenses.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+            value={`₹${totalExpenses.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
             icon={CircleDollarSign}
             change="+2.5% from last month"
           />
           <SummaryCard
             title="Remaining Budget"
-            value={`$${remainingBudget.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+            value={`₹${remainingBudget.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
             icon={Target}
             change={`${((remainingBudget/totalBudget)*100).toFixed(0)}% of total`}
             
           />
           <SummaryCard
             title="Largest Expense"
-            value={`$${Math.max(...mockExpenses.map(e => e.amount)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+            value={`₹${Math.max(...mockExpenses.map(e => e.amount)).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
             icon={Banknote}
             change="Shopping"
           />
           <SummaryCard
             title="Average Transaction"
-            value={`$${averageTransaction.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+            value={`₹${averageTransaction.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
             icon={Landmark}
-            change="vs $82.50 last month"
+            change="vs ₹6,875.00 last month"
           />
         </div>
         <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">

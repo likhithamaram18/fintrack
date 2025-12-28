@@ -76,7 +76,7 @@ export function AddExpenseSheet({ children, expense }: AddExpenseSheetProps) {
     console.log(values);
     toast({
       title: expense ? 'Expense Updated' : 'Expense Added',
-      description: `${values.description} for $${values.amount.toFixed(2)}`,
+      description: `${values.description} for ₹${values.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
     });
     setIsOpen(false);
     form.reset();
@@ -127,7 +127,7 @@ export function AddExpenseSheet({ children, expense }: AddExpenseSheetProps) {
                   <FormLabel>Amount</FormLabel>
                   <FormControl>
                     <div className="relative">
-                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">$</span>
+                      <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">₹</span>
                       <Input type="number" placeholder="0.00" className="pl-7" {...field} />
                     </div>
                   </FormControl>

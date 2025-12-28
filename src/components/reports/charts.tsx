@@ -31,7 +31,7 @@ export function CategoryPieChart() {
             <PieChart>
             <Tooltip
                 cursor={{ fill: 'hsl(var(--secondary))' }}
-                content={<ChartTooltipContent nameKey="name" />}
+                content={<ChartTooltipContent nameKey="name" formatter={(value) => `₹${Number(value).toLocaleString('en-IN')}`} />}
             />
             <Pie
                 data={data}
@@ -73,10 +73,10 @@ export function SpendingLineChart() {
           <LineChart data={data} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
             <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
+            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `₹${value}`} />
             <Tooltip
               cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 2, strokeDasharray: '3 3' }}
-              content={<ChartTooltipContent />}
+              content={<ChartTooltipContent formatter={(value) => `₹${Number(value).toLocaleString('en-IN')}`} />}
             />
             <Line type="monotone" dataKey="total" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: 'hsl(var(--primary))' }} activeDot={{ r: 8, style: { stroke: 'hsl(var(--background))' } }} />
           </LineChart>
@@ -87,8 +87,8 @@ export function SpendingLineChart() {
 
 export function MonthlyBarChart() {
     const data = [
-        { name: 'Two Months Ago', total: 1450.78 },
-        { name: 'Last Month', total: 1680.21 },
+        { name: 'Two Months Ago', total: 120898.34 },
+        { name: 'Last Month', total: 140017.5 },
         { name: 'This Month', total: mockExpenses.reduce((sum, e) => sum + e.amount, 0) },
       ];
 
@@ -108,11 +108,11 @@ export function MonthlyBarChart() {
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
-                tickFormatter={(value) => `$${value}`}
+                tickFormatter={(value) => `₹${value}`}
                 />
                 <Tooltip
                 cursor={{ fill: 'hsl(var(--secondary))' }}
-                content={<ChartTooltipContent />}
+                content={<ChartTooltipContent formatter={(value) => `₹${Number(value).toLocaleString('en-IN')}`} />}
                 />
                 <Bar
                 dataKey="total"

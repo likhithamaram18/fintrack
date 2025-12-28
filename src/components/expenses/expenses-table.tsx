@@ -73,7 +73,7 @@ export function ExpensesTable() {
                 </TableCell>
                 <TableCell>{expense.date.toLocaleDateString()}</TableCell>
                 <TableCell className="text-right">
-                  ${expense.amount.toFixed(2)}
+                  ₹{expense.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>

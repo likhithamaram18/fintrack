@@ -29,7 +29,7 @@ export function BudgetCard({ budget, spent }: BudgetCardProps) {
       <CardHeader>
         <CardTitle>{budget.category}</CardTitle>
         <CardDescription>
-          <span className="font-semibold text-foreground">${spent.toFixed(2)}</span> spent of ${budget.amount.toFixed(2)}
+          <span className="font-semibold text-foreground">₹{spent.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span> spent of ₹{budget.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -37,8 +37,8 @@ export function BudgetCard({ budget, spent }: BudgetCardProps) {
       </CardContent>
       <CardFooter className='text-sm text-muted-foreground'>
         {remaining >= 0
-          ? `$${remaining.toFixed(2)} remaining`
-          : `$${Math.abs(remaining).toFixed(2)} over budget`}
+          ? `₹${remaining.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} remaining`
+          : `₹${Math.abs(remaining).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} over budget`}
       </CardFooter>
     </Card>
   );

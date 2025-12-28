@@ -75,7 +75,7 @@ export function RecentExpenses() {
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right font-medium">
-                  -${expense.amount.toFixed(2)}
+                  -₹{expense.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </TableCell>
               </TableRow>
             ))}
